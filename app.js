@@ -205,7 +205,7 @@ function markerEl(p){
   el.className='mk'+(p.cat==='stay'?' stay':'')+(p.id===selId?' sel':'')+(onlyPlanned&&!p.day&&p.cat!=='stay'&&p.id!==selId?' nolabel':'');
   el.style.setProperty('--c',c.c); el.style.setProperty('--t',c.t);
   const no = mode && p.day===mode ? `<span class="no">${numOf(p)}</span>` : '';
-  el.innerHTML=`<span class="pin"><span class="em">${c.em}</span></span><span class="lbl">${esc(p.name)}${no}</span>`;
+  el.innerHTML=`<span class="pin"><span class="em">${c.em}</span></span><span class="lbl">${no}${esc(p.name)}</span>`;
   el.addEventListener('click',e=>{ e.stopPropagation(); openDetail(p.id) });
   google.maps.OverlayView.preventMapHitsAndGesturesFrom(el);
   el._p=p;

@@ -39,9 +39,9 @@ button,input{font:inherit;letter-spacing:inherit;color:inherit}
 .mk{position:absolute;left:0;top:0;width:0;height:0;cursor:pointer}
 .mk .pin{position:absolute;left:-16px;top:-40px;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:-1px 2px 6px rgba(0,0,0,.35);transition:transform .12s}
 .mk .em{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:11px;background:#fff;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
-.mk .lbl{position:absolute;left:20px;top:-24px;transform:translateY(-50%);line-height:1.4;font-size:var(--lfs,14px);font-weight:800;color:var(--c);white-space:nowrap;display:flex;align-items:center;gap:4px;
+.mk .lbl{position:absolute;left:20px;top:-24px;transform:translateY(-50%);line-height:1.4;font-size:var(--lfs,14px);font-weight:800;color:var(--c);white-space:nowrap;display:flex;align-items:center;gap:6px;
   text-shadow:-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff,1.5px 1.5px 0 #fff,0 0 4px #fff}
-.mk .no{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--c);color:#fff;font-size:12px;font-weight:800;line-height:20px;text-align:center;text-shadow:none;box-shadow:0 0 0 2px #fff}
+.mk .no{min-width:1.7em;height:1.7em;padding:0 .45em;border-radius:.85em;background:var(--c);color:#fff;font-size:1em;font-weight:900;line-height:1.7em;text-align:center;text-shadow:none;box-shadow:0 0 0 2px #fff;flex:none}
 .mk.sel .pin{transform:rotate(-45deg) scale(1.2)}
 .mk.stay .pin{left:-22px;top:-53px;width:44px;height:44px}
 .mk.stay .em{left:4px;top:4px;width:32px;height:32px;border-radius:16px;font-size:20px}
