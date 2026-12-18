@@ -266,7 +266,7 @@ async function openDetail(id,skipPan,keepScroll){
         const a=(ph.authorAttributions||[])[0];
         return `<figure><img loading="lazy" src="${esc(ph.getURI({maxHeight:400}))}" alt="">${a?`<figcaption><a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.displayName)}</a></figcaption>`:''}</figure>`}).join('')}</div>`
       : (loading?'<div class="phph"></div>':'');
-    const today = g&&g.regularOpeningHours&&g.regularOpeningHours.weekdayDescriptions ? g.regularOpeningHours.weekdayDescriptions[(new Date().getDay()+6)%7] : '';
+    const today = g&&g.regularOpeningHours&&g.regularOpeningHours.weekdayDescriptions ? g.regularOpeningHours.weekdayDescriptions[p.day ? (p.day-1)%7 : (new Date().getDay()+6)%7] : '';
     body.innerHTML = `${ph}
       <div class="meta"><span class="tag" style="--c:${c.c};--t:${c.t}">${c.em} ${c.label}</span>${p.day?`${p.day}일차 ${numOf(p)}번${p.time?` · ${esc(p.time)}`:''}`:''}</div>
       <div class="pname">${esc(p.name)}</div>
