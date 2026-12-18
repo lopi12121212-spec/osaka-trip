@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오사카 코스 한눈에 보기</title>
+<meta name="theme-color" content="#F4EBDD">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Pretendard;background:#F4EBDD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='1' cy='1' r='.7' fill='%23e3d5bf'/%3E%3C/svg%3E");color:#3b2f25;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:rgba(244,235,221,.94);backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px}
+.top .tt{font-family:Gaegu;font-size:24px;font-weight:700;text-align:center;color:#B4572E}
+.tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;min-width:64px;border:0;border-radius:12px;padding:8px 4px;background:#fff;font-family:Pretendard;font-weight:800;font-size:14px;color:#6b5a4a;box-shadow:0 1px 3px rgba(80,50,20,.12)}
+.tabs button small{display:block;font-size:11px;font-weight:600;opacity:.7}
+.tabs button.on{background:#3b2f25;color:#fff}
+.hd{padding:22px 24px 6px;text-align:center}.hd .d{font-family:Gaegu;font-size:22px;color:#B4572E}.hd h1{font-family:Gaegu;font-size:42px;font-weight:700;line-height:1.05;margin:2px 0 6px}.hd p{font-size:14px;color:#6b5a4a}
+.w{padding:14px 20px 40px}
+.p{position:relative;width:78%;background:#fff;padding:12px 12px 14px;box-shadow:0 6px 18px rgba(80,50,20,.18);margin:10px 0 4px;cursor:pointer;transition:transform .15s}
+.p.l{transform:rotate(-2.3deg)}.p.r{margin-left:auto;transform:rotate(2deg)}.p:active{transform:scale(.97)}
+.p .im{position:relative;aspect-ratio:1/1;background:#e9e2d6;overflow:hidden}.p img{width:100%;height:100%;object-fit:cover;display:block}
+.p .more{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:4px 9px}
+.p .cap{font-family:Gaegu;font-size:24px;font-weight:700;margin-top:9px;line-height:1.1}.p .sm{font-size:13.5px;color:#6b5a4a;margin-top:4px}
+.p .tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,214,140,.75);transform:rotate(-4deg)}
+.p .no{position:absolute;right:-12px;top:-12px;width:40px;height:40px;border-radius:50%;color:#fff;font-family:Gaegu;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2}
+.ar{font-family:Gaegu;font-size:20px;color:#B4572E;text-align:center;margin:8px 0}
+.end{font-family:Gaegu;font-size:24px;text-align:center;color:#B4572E;margin-top:18px}
+/* 상세 */
+.ov{position:fixed;inset:0;background:rgba(30,20,10,.5);z-index:20;display:none}.ov.open{display:block}
+.sh{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:#FFFCF7;border-radius:22px 22px 0 0;max-height:88vh;overflow-y:auto;transform:translateY(100%);transition:transform .25s ease;padding-bottom:calc(env(safe-area-inset-bottom) + 20px)}
+.sh.open{transform:none}
+.sh .x{position:sticky;top:10px;float:right;margin:10px 12px 0 0;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:17px;z-index:3}
+.gal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 12px 0;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
+.gal figure{position:relative;flex:0 0 86%;scroll-snap-align:center;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#e9e2d6}.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;text-shadow:0 1px 3px #000}
+.cnt{text-align:center;font-size:12px;color:#998;margin-top:6px}
+.bd{padding:12px 22px 0}.bd .mt{font-size:13px;font-weight:700;color:#998}.bd h2{font-family:Gaegu;font-size:34px;line-height:1.1;margin:4px 0 12px}
+.bd .gd{font-size:16.5px;line-height:1.65;color:#3b2f25;background:#fff;border-radius:14px;padding:14px 16px;border:1px solid #efe6d8}
+.bd .gd b{display:block;font-size:13px;color:#B4572E;margin-bottom:4px}
+.bd .tip{margin-top:10px;background:#FFF3D6;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600}
+.bd .ex{margin-top:10px;font-size:13.5px;color:#7a6a5a;line-height:1.5}
+.bd a.btn{display:block;margin-top:14px;text-align:center;background:#3b2f25;color:#fff;border-radius:14px;padding:14px;font-weight:800;text-decoration:none}
+#gate{max-width:320px;margin:80px auto;text-align:center}#gate input{width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid #d6c8b2;margin:14px 0 10px;text-align:center}#gate button{width:100%;padding:12px;border:0;border-radius:12px;background:#3b2f25;color:#fff;font-weight:800;font-size:16px}
+</style></head><body>
+<div class="wrap" id="app">
+  <div class="top"><div class="tt">오사카 여행 코스 · 1/4 ~ 1/8</div><div class="tabs" id="tabs"></div></div>
+  <div id="day"></div>
+</div>
+<div id="gate" hidden><h2 style="font-family:Gaegu;font-size:34px">오사카 코스</h2><p>여행 앱이랑 같은 코드를 넣어줘</p><input id="code" inputmode="numeric" placeholder="코드"><button id="go">보기</button><p id="err" style="color:#c33;margin-top:8px"></p></div>
+<div class="ov" id="ov"></div><div class="sh" id="sh"></div>
+<script src="config.js"></script><script src="guide-data.js?v=1"></script>
+<script>
+function bootMaps(key){(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({key,v:"weekly",language:"ko",region:"JP"});}
+const KIND={food:['🍖','밥'],shop:['🛍️','쇼핑'],cafe:['☕','카페'],bar:['🍺','술집'],play:['✨','구경'],stay:['🏨','숙소']};
+const COL={food:'#EE7A1F',shop:'#E0457B',cafe:'#8B5E3C',bar:'#7B4FD6',play:'#2F6FE0',stay:'#1F9D6B'};
+const DATES={1:'1/4 월',2:'1/5 화',3:'1/6 수',4:'1/7 목',5:'1/8 금'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let token=localStorage.getItem('token')||'', places=[], Place=null, cur=1;
+const photoCache=new Map();
+async function run(fn,...args){const r=await fetch(CFG.API_URL,{method:'POST',body:JSON.stringify({token,fn,args})});const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j.data}
+function items(d){return places.filter(p=>Number(p.day)===d).sort((a,b)=>(a.ord-b.ord)||(a.t-b.t))}
+async function photos(p){
+  if(photoCache.has(p.id))return photoCache.get(p.id);
+  let out=[];
+  if(p.placeId&&Place){try{const pl=new Place({id:p.placeId,requestedLanguage:'ko'});await pl.fetchFields({fields:['photos','googleMapsURI']});
+    out=(pl.photos||[]).slice(0,10).map(ph=>({u:ph.getURI({maxWidth:1000}),a:((ph.authorAttributions||[])[0]||{}).displayName||''}));out.gm=pl.googleMapsURI}catch(e){}}
+  if(!out.length&&Place){try{const {places:f}=await Place.searchByText({textQuery:p.ja||p.name,fields:['photos','googleMapsURI'],locationBias:{center:{lat:Number(p.lat),lng:Number(p.lng)},radius:500},maxResultCount:3,language:'ko'});
+    const hit=(f||[]).find(x=>x.photos&&x.photos.length);if(hit){out=hit.photos.slice(0,10).map(ph=>({u:ph.getURI({maxWidth:1000}),a:((ph.authorAttributions||[])[0]||{}).displayName||''}));out.gm=hit.googleMapsURI}}catch(e){}}
+  photoCache.set(p.id,out);return out;
+}
+function tabs(){$('#tabs').innerHTML=[1,2,3,4,5].map(d=>`<button class="${d===cur?'on':''}" data-d="${d}">${d}일차<small>${DATES[d]}</small></button>`).join('')}
+async function showDay(d){
+  cur=d;tabs();const it=items(d),G=GDAYS[d]||{};
+  $('#day').innerHTML=`<div class="hd"><div class="d">DAY ${d} · ${DATES[d]}</div><h1>${esc(G.t||'')}</h1><p>${esc(G.s||'')}</p></div><div class="w">${
+    it.map((p,i)=>{const g=GUIDE[p.id]||{},k=KIND[p.cat]||KIND.play;
+      const leg=i?`<div class="ar">⤵ ${esc(g.leg||(p.mins?((p.mins<=25?'걸어서 ':'이동 ')+p.mins+'분'):'바로 옆'))}</div>`:'';
+      return leg+`<div class="p ${i%2?'r':'l'}" data-id="${esc(p.id)}"><div class="tape"></div><div class="no" style="background:${COL[p.cat]||'#888'}">${i+1}</div><div class="im"><img alt=""><span class="more" hidden></span></div><div class="cap">${esc(p.time||'')} ${esc(p.name)}</div><div class="sm">${k[0]} ${esc(g.line||p.desc||'')}</div></div>`}).join('')
+  }<div class="end">${d<5?`다음은 ${d+1}일차 →`:'잘 다녀오자 ✈️'}</div></div>`;
+  window.scrollTo({top:0});
+  for(const p of it){photos(p).then(ph=>{const el=document.querySelector(`.p[data-id="${CSS.escape(p.id)}"]`);if(!el||!ph.length)return;el.querySelector('img').src=ph[0].u;const m=el.querySelector('.more');m.hidden=false;m.textContent='📷 '+ph.length+'장 더보기'})}
+}
+async function openDetail(id){
+  const p=places.find(x=>x.id===id);if(!p)return;const g=GUIDE[p.id]||{},k=KIND[p.cat]||KIND.play,ph=await photos(p),n=items(p.day).indexOf(p)+1;
+  const gm=ph.gm||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.ja||p.name)}${p.placeId?'&query_place_id='+encodeURIComponent(p.placeId):''}`;
+  $('#sh').innerHTML=`<button class="x" id="x">✕</button><div class="gal">${ph.map(x=>`<figure><img src="${esc(x.u)}" loading="lazy">${x.a?`<figcaption>📷 ${esc(x.a)}</figcaption>`:''}</figure>`).join('')||'<figure></figure>'}</div>${ph.length>1?`<div class="cnt">← 옆으로 넘기면 사진 ${ph.length}장 →</div>`:''}
+  <div class="bd"><div class="mt">${p.day}일차 ${n}번 · ${esc(p.time||'')} · ${k[0]} ${k[1]}</div><h2>${esc(p.name)}</h2>
+  <div class="gd"><b>가이드 한마디</b>${esc(g.g||p.desc||'')}</div>${g.tip?`<div class="tip">💡 ${esc(g.tip)}</div>`:''}${p.note?`<div class="ex">${esc(p.note)}</div>`:''}
+  <a class="btn" href="${esc(gm)}" target="_blank" rel="noopener">구글지도에서 보기</a></div>`;
+  $('#ov').classList.add('open');$('#sh').scrollTop=0;requestAnimationFrame(()=>$('#sh').classList.add('open'));$('#x').onclick=close;
+}
+function close(){$('#sh').classList.remove('open');$('#ov').classList.remove('open')}
+$('#ov').onclick=close;
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-d]');if(b)showDay(Number(b.dataset.d))};
+$('#day').onclick=e=>{const c=e.target.closest('.p');if(c)openDetail(c.dataset.id)};
+async function start(){
+  places=await run('listPlaces');
+  let key=localStorage.getItem('mk');if(!key){key=await run('getMapsKey');localStorage.setItem('mk',key)}
+  bootMaps(key);Place=(await google.maps.importLibrary('places')).Place;
+  const td=Math.floor((Date.now()-new Date('2027-01-04T00:00:00+09:00'))/864e5)+1;
+  showDay(Number(new URLSearchParams(location.search).get('d'))||(td>=1&&td<=5?td:1));
+}
+$('#go').onclick=async()=>{token=$('#code').value.trim();$('#err').textContent='확인 중...';try{await start();localStorage.setItem('token',token);$('#gate').hidden=true;$('#app').hidden=false}catch(e){$('#err').textContent='코드가 맞지 않아'}};
+if(token){start().catch(()=>{$('#app').hidden=true;$('#gate').hidden=false})}else{$('#app').hidden=true;$('#gate').hidden=false}
+</script></body></html>
